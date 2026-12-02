@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zhangxiaoyang.xyz</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 24px; }
+    .grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+    .msg { color: #0a7; }
+  </style>
+</head>
+<body>
+  <h1>图片上传</h1>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit">上传</button>
+  </form>
+  <div class="grid">
+    {% for url in images %}<img src="{{ url }}" alt="">{% endfor %}
+  </div>
+</body>
+</html>
