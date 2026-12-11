@@ -21,6 +21,9 @@ DB_HOST = os.environ.get('DB_HOST')
 DB_NAME = os.environ.get('DB_NAME', 'webapp')
 DB_USER = os.environ.get('DB_USER', 'webapp')
 DB_PASSWORD = os.environ.get('DB_PASSWORD', '')
+if not DB_PASSWORD and os.environ.get('DB_PASSWORD_PARAM'):
+    DB_PASSWORD = boto3.client('ssm', region_name=REGION).get_parameter(
+        Name=os.environ['DB_PASSWORD_PARAM'], WithDecryption=True)['Parameter']['Value']
 
 s3 = boto3.client('s3', region_name=REGION) if BUCKET else None
 if not BUCKET:
